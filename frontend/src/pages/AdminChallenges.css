@@ -1,0 +1,149 @@
+.admin-page{
+    padding:130px 8%;
+    min-height:100vh;
+}
+
+.page-header span{
+    color:#5eead4;
+    letter-spacing:4px;
+    font-size:13px;
+}
+
+.page-header h1{
+    font-size:70px;
+    margin:10px 0;
+}
+
+.page-header p{
+    color:#94a3b8;
+}
+
+.glass-form{
+    margin-top:40px;
+    padding:30px;
+    border-radius:30px;
+    background:rgba(15,23,42,.75);
+    border:1px solid rgba(45,212,191,.2);
+    backdrop-filter:blur(20px);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea{
+    background:#07111f;
+    border:1px solid rgba(45,212,191,.15);
+    color:white;
+    padding:18px;
+    border-radius:18px;
+}
+
+.form-grid textarea{
+    min-height:140px;
+    grid-column:1/-1;
+}
+
+.action-buttons{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+.primary-btn{
+    background:linear-gradient(135deg,#22d3ee,#34d399);
+}
+
+.cancel-btn{
+    background:#1e293b;
+}
+
+.action-buttons button{
+    border:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-weight:700;
+}
+
+.challenge-grid{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(370px,1fr));
+    gap:25px;
+}
+
+.challenge-card{
+    background:rgba(15,23,42,.75);
+    border:1px solid rgba(45,212,191,.18);
+    border-radius:28px;
+    padding:30px;
+    transition:.3s;
+}
+
+.challenge-card:hover{
+    transform:translateY(-8px);
+}
+
+.challenge-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.challenge-top h2{
+    font-size:28px;
+}
+
+.difficulty{
+    padding:10px 15px;
+    border-radius:999px;
+}
+
+.easy{
+    background:#14532d;
+}
+
+.medium{
+    background:#854d0e;
+}
+
+.hard{
+    background:#7f1d1d;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    color:#94a3b8;
+}
+
+.desc{
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.card-buttons{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+}
+
+.edit-btn{
+    background:#22d3ee;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.card-buttons button{
+    border:none;
+    padding:13px 20px;
+    border-radius:14px;
+    color:white;
+}

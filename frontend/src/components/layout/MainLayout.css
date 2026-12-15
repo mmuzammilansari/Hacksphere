@@ -1,0 +1,19 @@
+.main-layout {
+  min-height: 100vh;
+  color: #e5faff;
+  position: relative;
+}
+
+.main-content {
+  position: relative;
+  z-index: 2;
+  margin-left: 318px;
+  padding: 28px 22px 50px;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 0;
+    padding: 24px 14px 40px;
+  }
+}

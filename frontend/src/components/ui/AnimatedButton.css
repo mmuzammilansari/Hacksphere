@@ -1,0 +1,23 @@
+.animated-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  transition: 0.25s ease;
+}
+
+.animated-btn.primary {
+  color: #020617;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.22);
+}
+
+.animated-btn.outline {
+  color: #e5faff;
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  background: rgba(15, 23, 42, 0.65);
+}

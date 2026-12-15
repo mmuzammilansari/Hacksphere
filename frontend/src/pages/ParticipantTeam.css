@@ -1,0 +1,128 @@
+.participant-team-page {
+  min-height: 100vh;
+  padding: 130px 8%;
+  position: relative;
+  overflow: hidden;
+  color: #e5faff;
+}
+
+.team-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #020617;
+}
+
+.team-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45,212,191,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,212,191,.05) 1px, transparent 1px);
+  background-size: 70px 70px;
+}
+
+.team-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+}
+
+.glow-one {
+  background: #14b8a6;
+  top: 0;
+  left: -100px;
+  opacity: .25;
+}
+
+.glow-two {
+  background: #2563eb;
+  bottom: 0;
+  right: -100px;
+  opacity: .2;
+}
+
+.team-header {
+  max-width: 800px;
+  margin-bottom: 50px;
+}
+
+.team-header span {
+  color: #5eead4;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.team-header h1 {
+  font-size: 70px;
+  margin: 15px 0;
+  line-height: .95;
+}
+
+.team-header p {
+  color: #94a3b8;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.team-form-card {
+  max-width: 800px;
+  padding: 40px;
+  border-radius: 35px;
+  background: rgba(15,23,42,.75);
+  border: 1px solid rgba(45,212,191,.18);
+  backdrop-filter: blur(25px);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.input-group {
+  height: 70px;
+  border-radius: 22px;
+  background: rgba(2,6,23,.75);
+  border: 1px solid rgba(45,212,191,.15);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 25px;
+}
+
+.input-group svg {
+  color: #5eead4;
+  font-size: 20px;
+}
+
+.input-group input,
+.input-group select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+  font-size: 16px;
+}
+
+.create-team-btn {
+  height: 70px;
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg,#22d3ee,#34d399);
+  color: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: .3s;
+}
+
+.create-team-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(20,184,166,.4);
+}

@@ -1,0 +1,62 @@
+* {
+  cursor: none;
+}
+
+.liquid-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+
+.liquid-cursor-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.liquid-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+.cursor-crosshair {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  animation: followCursor 0.01s linear infinite;
+}
+
+@keyframes followCursor {
+  from {
+    left: var(--x, -100px);
+    top: var(--y, -100px);
+  }
+  to {
+    left: var(--x, -100px);
+    top: var(--y, -100px);
+  }
+}
+
+@media (max-width: 768px) {
+  * {
+    cursor: auto;
+  }
+
+  .liquid-cursor-canvas{
+      mix-blend-mode: screen;
+  opacity: 0.5;
+  }
+  .cursor-crosshair {
+    display: none;
+  }
+}

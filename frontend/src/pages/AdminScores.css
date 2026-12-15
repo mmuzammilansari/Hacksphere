@@ -1,0 +1,349 @@
+.admin-scores-page {
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  position: relative;
+  color: #e5faff;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.admin-scores-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.22), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.admin-scores-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: adminScoresGrid 18s linear infinite;
+}
+
+.admin-scores-glow {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+}
+
+.glow-one {
+  top: 8%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.glow-two {
+  right: 8%;
+  bottom: 8%;
+  background: #2563eb;
+}
+
+.admin-scores-header,
+.score-form-card,
+.score-record-grid,
+.empty-admin-scores {
+  position: relative;
+  z-index: 2;
+}
+
+.admin-scores-header {
+  max-width: 940px;
+  margin-bottom: 42px;
+}
+
+.admin-scores-header span,
+.score-form-heading span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.admin-scores-header h1 {
+  margin: 14px 0;
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.admin-scores-header p {
+  color: #9fb8c7;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.score-form-card,
+.admin-score-card,
+.empty-admin-scores {
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-form-card {
+  padding: 32px;
+  margin-bottom: 30px;
+}
+
+.score-form-card::before,
+.admin-score-card::before,
+.empty-admin-scores::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(34, 211, 238, 0.18), transparent);
+  transform: translateX(-120%);
+  animation: adminScoresScan 4.5s linear infinite;
+}
+
+.score-form-heading,
+.score-form-grid,
+.score-form-actions,
+.admin-score-top,
+.admin-score-card h2,
+.judge-line,
+.score-breakdown-grid,
+.total-score-panel,
+.score-feedback,
+.score-card-actions,
+.empty-admin-scores > * {
+  position: relative;
+  z-index: 2;
+}
+
+.score-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.score-form-icon,
+.admin-score-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #020617;
+  font-size: 26px;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+}
+
+.score-form-heading h2 {
+  margin: 8px 0 0;
+  font-size: 30px;
+}
+
+.score-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.score-form-grid input,
+.score-form-grid select,
+.score-form-grid textarea {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 18px;
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: rgba(2, 6, 23, 0.68);
+  color: #e5faff;
+  outline: none;
+  padding: 0 16px;
+}
+
+.score-form-grid select option {
+  background: #020617;
+}
+
+.score-form-grid textarea {
+  grid-column: 1 / -1;
+  min-height: 130px;
+  padding-top: 16px;
+  resize: vertical;
+}
+
+.score-form-actions,
+.score-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.score-form-actions button,
+.score-card-actions button {
+  min-height: 50px;
+  border: none;
+  border-radius: 16px;
+  color: #020617;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  cursor: pointer;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.score-form-actions .score-cancel-btn {
+  color: #e5faff;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.score-record-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.admin-score-card {
+  padding: 28px;
+  min-height: 420px;
+}
+
+.admin-score-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.admin-score-top span {
+  color: #5eead4;
+  font-weight: 950;
+}
+
+.admin-score-card h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.judge-line {
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.score-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  margin-bottom: 18px;
+}
+
+.score-breakdown-grid div,
+.total-score-panel {
+  padding: 15px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+}
+
+.score-breakdown-grid span,
+.total-score-panel span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.score-breakdown-grid strong,
+.total-score-panel strong {
+  color: #34d399;
+  font-size: 24px;
+}
+
+.total-score-panel {
+  margin-bottom: 18px;
+}
+
+.total-score-panel svg {
+  color: #5eead4;
+  margin-bottom: 8px;
+}
+
+.score-feedback {
+  color: #9fb8c7;
+  line-height: 1.7;
+  min-height: 54px;
+}
+
+.score-card-actions .score-delete-btn {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.24);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.empty-admin-scores {
+  margin-top: 30px;
+  padding: 50px;
+  text-align: center;
+}
+
+.empty-admin-scores svg {
+  color: #5eead4;
+  font-size: 46px;
+  margin-bottom: 18px;
+}
+
+.empty-admin-scores p {
+  color: #94a3b8;
+}
+
+@keyframes adminScoresGrid {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes adminScoresScan {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 1200px) {
+  .score-record-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .score-form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-scores-page {
+    padding: 120px 5% 60px;
+  }
+
+  .score-record-grid,
+  .score-form-grid,
+  .score-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

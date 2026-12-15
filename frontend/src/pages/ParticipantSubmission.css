@@ -1,0 +1,307 @@
+.participant-submission-page {
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  position: relative;
+  color: #e5faff;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.submission-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.22), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.submission-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: submissionGrid 18s linear infinite;
+}
+
+.submission-glow {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+}
+
+.glow-one {
+  top: 8%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.glow-two {
+  right: 8%;
+  bottom: 8%;
+  background: #2563eb;
+}
+
+.submission-header,
+.submission-layout {
+  position: relative;
+  z-index: 2;
+}
+
+.submission-header {
+  max-width: 920px;
+  margin-bottom: 42px;
+}
+
+.submission-header span,
+.submission-preview-card > span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.submission-header h1 {
+  margin: 14px 0;
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.submission-header p {
+  color: #9fb8c7;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.submission-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.submission-form-card,
+.submission-preview-card {
+  padding: 32px;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.submission-form-card::before,
+.submission-preview-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(34, 211, 238, 0.18), transparent);
+  transform: translateX(-120%);
+  animation: submissionScan 4.5s linear infinite;
+}
+
+.form-card-title,
+.submission-form-card label,
+.submit-project-btn,
+.submission-preview-card > span,
+.submission-preview-card h2,
+.submission-preview-card p,
+.preview-meta,
+.preview-links {
+  position: relative;
+  z-index: 2;
+}
+
+.form-card-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.form-card-title div {
+  width: 62px;
+  height: 62px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #020617;
+  font-size: 26px;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+}
+
+.form-card-title h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.submission-form-card {
+  display: grid;
+  gap: 18px;
+}
+
+.submission-form-card label > span {
+  display: block;
+  color: #94a3b8;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.submission-form-card input,
+.submission-form-card select,
+.submission-form-card textarea {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 17px;
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: rgba(2, 6, 23, 0.68);
+  color: #e5faff;
+  outline: none;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.submission-form-card textarea {
+  min-height: 135px;
+  padding-top: 15px;
+  resize: vertical;
+}
+
+.submission-form-card select option {
+  background: #020617;
+}
+
+.submission-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 16px;
+  border-radius: 17px;
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: rgba(2, 6, 23, 0.68);
+}
+
+.submission-input svg {
+  color: #5eead4;
+}
+
+.submission-input input,
+.submission-input select {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.submit-project-btn {
+  min-height: 56px;
+  border: none;
+  border-radius: 18px;
+  color: #020617;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submission-preview-card {
+  min-height: 460px;
+}
+
+.submission-preview-card h2 {
+  font-size: 34px;
+  margin: 18px 0;
+}
+
+.submission-preview-card p {
+  color: #9fb8c7;
+  line-height: 1.8;
+}
+
+.preview-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.preview-meta div {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+}
+
+.preview-meta span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.preview-meta strong {
+  color: #5eead4;
+}
+
+.preview-links {
+  display: grid;
+  gap: 12px;
+}
+
+.preview-links p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.52);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+  margin: 0;
+  word-break: break-all;
+}
+
+.preview-links svg {
+  color: #5eead4;
+}
+
+@keyframes submissionGrid {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes submissionScan {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 980px) {
+  .submission-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .participant-submission-page {
+    padding: 120px 5% 60px;
+  }
+
+  .preview-meta {
+    grid-template-columns: 1fr;
+  }
+}

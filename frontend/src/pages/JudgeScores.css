@@ -1,0 +1,342 @@
+.judge-scores-page {
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  position: relative;
+  color: #e5faff;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.judge-score-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.22), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.judge-score-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: scoreGrid 18s linear infinite;
+}
+
+.judge-score-glow {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+}
+
+.glow-one {
+  top: 8%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.glow-two {
+  right: 8%;
+  bottom: 8%;
+  background: #2563eb;
+}
+
+.judge-score-header,
+.score-card-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.judge-score-header {
+  max-width: 900px;
+  margin-bottom: 42px;
+}
+
+.judge-score-header span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.judge-score-header h1 {
+  margin: 14px 0;
+  font-size: clamp(46px, 6vw, 82px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.judge-score-header p {
+  color: #9fb8c7;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.score-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.score-record-card,
+.empty-score-card {
+  min-height: 360px;
+  padding: 28px;
+  border-radius: 32px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-record-card::before,
+.empty-score-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(34, 211, 238, 0.18), transparent);
+  transform: translateX(-120%);
+  animation: scoreScan 4.5s linear infinite;
+}
+
+.score-record-top,
+.score-breakdown,
+.total-score-box,
+.feedback-text,
+.edit-score-btn,
+.empty-score-card svg,
+.empty-score-card h2,
+.empty-score-card p {
+  position: relative;
+  z-index: 2;
+}
+
+.score-record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.score-record-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #020617;
+  font-size: 24px;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+}
+
+.score-record-top span {
+  color: #5eead4;
+  font-weight: 950;
+}
+
+.score-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.score-breakdown div,
+.total-score-box {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+}
+
+.score-breakdown span,
+.total-score-box span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.score-breakdown strong,
+.total-score-box strong {
+  color: #34d399;
+  font-size: 24px;
+}
+
+.total-score-box {
+  margin-bottom: 18px;
+}
+
+.feedback-text {
+  color: #9fb8c7;
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.edit-score-btn,
+.update-score-btn {
+  border: none;
+  border-radius: 16px;
+  min-height: 50px;
+  padding: 0 18px;
+  color: #020617;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.empty-score-card {
+  grid-column: 1 / -1;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.empty-score-card svg {
+  color: #5eead4;
+  font-size: 44px;
+}
+
+.empty-score-card h2 {
+  margin: 12px 0 0;
+}
+
+.empty-score-card p {
+  color: #94a3b8;
+}
+
+.edit-score-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+
+.edit-score-modal {
+  width: min(640px, 100%);
+  padding: 32px;
+  border-radius: 32px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  box-shadow: 0 35px 110px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+.close-edit {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: rgba(127, 29, 29, 0.24);
+  color: #fecaca;
+  cursor: pointer;
+}
+
+.edit-score-modal span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.edit-score-modal h2 {
+  margin: 14px 0 24px;
+  font-size: 32px;
+}
+
+.edit-score-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.edit-score-modal input,
+.edit-score-modal textarea {
+  width: 100%;
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: rgba(2, 6, 23, 0.68);
+  color: #e5faff;
+  outline: none;
+  border-radius: 16px;
+  padding: 0 15px;
+}
+
+.edit-score-modal input {
+  min-height: 52px;
+}
+
+.edit-score-modal textarea {
+  min-height: 130px;
+  padding-top: 15px;
+  resize: vertical;
+  margin-bottom: 18px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cancel-score-btn {
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 23, 0.62);
+  color: #e5faff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@keyframes scoreGrid {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes scoreScan {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 1100px) {
+  .score-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .edit-score-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .score-card-grid,
+  .score-breakdown {
+    grid-template-columns: 1fr;
+  }
+}

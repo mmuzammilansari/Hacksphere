@@ -1,0 +1,309 @@
+.participant-hackathons-page {
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  position: relative;
+  color: #e5faff;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.participant-hackathons-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.22), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.participant-hackathons-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: hackathonGrid 18s linear infinite;
+}
+
+.participant-hackathons-glow {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+}
+
+.glow-one {
+  top: 8%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.glow-two {
+  right: 8%;
+  bottom: 8%;
+  background: #2563eb;
+}
+
+.participant-hackathons-header,
+.hackathon-card-grid,
+.empty-hackathons {
+  position: relative;
+  z-index: 2;
+}
+
+.participant-hackathons-header {
+  max-width: 920px;
+  margin-bottom: 42px;
+}
+
+.participant-hackathons-header span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.participant-hackathons-header h1 {
+  margin: 14px 0;
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.participant-hackathons-header p {
+  color: #9fb8c7;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.hackathon-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.participant-hackathon-card {
+  min-height: 420px;
+  padding: 30px;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.participant-hackathon-card::before,
+.challenge-mini-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(34, 211, 238, 0.18), transparent);
+  transform: translateX(-120%);
+  animation: hackathonScan 4.5s linear infinite;
+}
+
+.hackathon-card-top,
+.participant-hackathon-card h2,
+.hackathon-meta,
+.challenge-section {
+  position: relative;
+  z-index: 2;
+}
+
+.hackathon-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.hackathon-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #020617;
+  font-size: 27px;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+}
+
+.status-pill {
+  padding: 10px 15px;
+  border-radius: 999px;
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.13);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  font-weight: 950;
+}
+
+.status-pill.completed {
+  color: #facc15;
+  background: rgba(113, 63, 18, 0.28);
+  border-color: rgba(250, 204, 21, 0.32);
+}
+
+.status-pill.closed {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.24);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.participant-hackathon-card h2 {
+  font-size: 32px;
+  margin: 0 0 24px;
+}
+
+.hackathon-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hackathon-meta div {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+}
+
+.hackathon-meta svg {
+  color: #5eead4;
+  margin-bottom: 10px;
+}
+
+.hackathon-meta span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.hackathon-meta strong {
+  color: #e5faff;
+}
+
+.challenge-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  margin-bottom: 16px;
+}
+
+.challenge-section h3 svg {
+  color: #5eead4;
+}
+
+.challenge-list {
+  display: grid;
+  gap: 14px;
+}
+
+.challenge-mini-card {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(2, 6, 23, 0.58);
+  border: 1px solid rgba(45, 212, 191, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.challenge-mini-card h4,
+.challenge-mini-card p,
+.challenge-tags {
+  position: relative;
+  z-index: 2;
+}
+
+.challenge-mini-card h4 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.challenge-mini-card p {
+  color: #9fb8c7;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.challenge-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.challenge-tags span,
+.challenge-tags strong {
+  padding: 8px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.challenge-tags span {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.challenge-tags strong {
+  color: #bfdbfe;
+  background: rgba(37, 99, 235, 0.18);
+}
+
+.no-challenge,
+.empty-hackathons p {
+  color: #94a3b8;
+}
+
+.empty-hackathons {
+  margin-top: 30px;
+  padding: 50px;
+  border-radius: 34px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.empty-hackathons svg {
+  color: #5eead4;
+  font-size: 46px;
+  margin-bottom: 18px;
+}
+
+@keyframes hackathonGrid {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes hackathonScan {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 950px) {
+  .hackathon-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .participant-hackathons-page {
+    padding: 120px 5% 60px;
+  }
+
+  .hackathon-meta {
+    grid-template-columns: 1fr;
+  }
+}

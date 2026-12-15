@@ -1,0 +1,313 @@
+.admin-teams-page {
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  position: relative;
+  color: #e5faff;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.admin-teams-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.22), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.admin-teams-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: adminTeamsGrid 18s linear infinite;
+}
+
+.admin-teams-glow {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+}
+
+.glow-one {
+  top: 8%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.glow-two {
+  right: 8%;
+  bottom: 8%;
+  background: #2563eb;
+}
+
+.admin-teams-header,
+.team-form-card,
+.team-record-grid,
+.empty-admin-teams {
+  position: relative;
+  z-index: 2;
+}
+
+.admin-teams-header {
+  max-width: 940px;
+  margin-bottom: 42px;
+}
+
+.admin-teams-header span,
+.team-form-heading span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.admin-teams-header h1 {
+  margin: 14px 0;
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.admin-teams-header p {
+  color: #9fb8c7;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.team-form-card,
+.admin-team-card,
+.empty-admin-teams {
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-form-card {
+  padding: 32px;
+  margin-bottom: 30px;
+}
+
+.team-form-card::before,
+.admin-team-card::before,
+.empty-admin-teams::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(34, 211, 238, 0.18), transparent);
+  transform: translateX(-120%);
+  animation: adminTeamsScan 4.5s linear infinite;
+}
+
+.team-form-heading,
+.team-form-grid,
+.team-form-actions,
+.admin-team-top,
+.admin-team-card h2,
+.team-meta-grid,
+.team-card-actions,
+.empty-admin-teams > * {
+  position: relative;
+  z-index: 2;
+}
+
+.team-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.team-form-icon,
+.admin-team-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #020617;
+  font-size: 26px;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+}
+
+.team-form-heading h2 {
+  margin: 8px 0 0;
+  font-size: 30px;
+}
+
+.team-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.team-form-grid input,
+.team-form-grid select {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 18px;
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: rgba(2, 6, 23, 0.68);
+  color: #e5faff;
+  outline: none;
+  padding: 0 16px;
+}
+
+.team-form-grid select option {
+  background: #020617;
+}
+
+.team-form-actions,
+.team-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.team-form-actions button,
+.team-card-actions button {
+  min-height: 50px;
+  border: none;
+  border-radius: 16px;
+  color: #020617;
+  font-weight: 950;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  cursor: pointer;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.team-form-actions .team-cancel-btn {
+  color: #e5faff;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.team-record-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.admin-team-card {
+  padding: 28px;
+  min-height: 360px;
+}
+
+.admin-team-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.admin-team-top span {
+  color: #5eead4;
+  font-weight: 950;
+}
+
+.admin-team-card h2 {
+  margin: 0 0 22px;
+  font-size: 28px;
+}
+
+.team-meta-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.team-meta-grid div {
+  padding: 15px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(45, 212, 191, 0.12);
+}
+
+.team-meta-grid svg {
+  color: #5eead4;
+  margin-bottom: 8px;
+}
+
+.team-meta-grid span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.team-meta-grid strong {
+  color: #e5faff;
+  word-break: break-word;
+}
+
+.team-card-actions .team-delete-btn {
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.24);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.empty-admin-teams {
+  margin-top: 30px;
+  padding: 50px;
+  text-align: center;
+}
+
+.empty-admin-teams svg {
+  color: #5eead4;
+  font-size: 46px;
+  margin-bottom: 18px;
+}
+
+.empty-admin-teams p {
+  color: #94a3b8;
+}
+
+@keyframes adminTeamsGrid {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes adminTeamsScan {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 1200px) {
+  .team-record-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-teams-page {
+    padding: 120px 5% 60px;
+  }
+
+  .team-record-grid,
+  .team-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

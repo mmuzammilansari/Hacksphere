@@ -1,0 +1,177 @@
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(20, 184, 166, 0.18), transparent 28%),
+    radial-gradient(circle at 78% 35%, rgba(37, 99, 235, 0.18), transparent 30%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 70px 70px;
+  animation: gridMove 18s linear infinite;
+  opacity: 0.55;
+}
+
+.orb {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.38;
+  animation: floatOrb 9s ease-in-out infinite alternate;
+}
+
+.orb-one {
+  top: 12%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.orb-two {
+  top: 28%;
+  right: 10%;
+  background: #2563eb;
+  animation-delay: 2s;
+}
+
+.orb-three {
+  bottom: 5%;
+  left: 38%;
+  background: #22d3ee;
+  animation-delay: 4s;
+}
+
+.network-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  animation: networkFloat 12s ease-in-out infinite alternate;
+}
+
+.network-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow:
+    0 0 10px rgba(94, 234, 212, 0.9),
+    0 0 24px rgba(34, 211, 238, 0.6);
+  animation: pulseNode 2.5s ease-in-out infinite;
+}
+
+.network-line {
+  position: absolute;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(94, 234, 212, 0.42),
+    rgba(34, 211, 238, 0.26),
+    transparent
+  );
+  animation: lineFlow 1.5s linear infinite;
+}
+
+/* Nodes */
+.node-1 { top: 18%; left: 12%; }
+.node-2 { top: 25%; left: 28%; }
+.node-3 { top: 15%; left: 44%; }
+.node-4 { top: 30%; left: 62%; }
+.node-5 { top: 20%; left: 82%; }
+.node-6 { top: 45%; left: 18%; }
+.node-7 { top: 52%; left: 35%; }
+.node-8 { top: 42%; left: 52%; }
+.node-9 { top: 56%; left: 72%; }
+.node-10 { top: 48%; left: 88%; }
+.node-11 { top: 72%; left: 10%; }
+.node-12 { top: 78%; left: 26%; }
+.node-13 { top: 68%; left: 45%; }
+.node-14 { top: 76%; left: 64%; }
+.node-15 { top: 70%; left: 84%; }
+.node-16 { top: 36%; left: 6%; }
+.node-17 { top: 62%; left: 58%; }
+.node-18 { top: 84%; left: 76%; }
+
+/* Lines */
+.line-1 { top: 21%; left: 13%; width: 250px; transform: rotate(18deg); }
+.line-2 { top: 23%; left: 29%; width: 250px; transform: rotate(-10deg); }
+.line-3 { top: 18%; left: 45%; width: 300px; transform: rotate(15deg); }
+.line-4 { top: 27%; left: 63%; width: 260px; transform: rotate(-8deg); }
+
+.line-5 { top: 47%; left: 19%; width: 260px; transform: rotate(16deg); }
+.line-6 { top: 50%; left: 36%; width: 280px; transform: rotate(-14deg); }
+.line-7 { top: 45%; left: 53%; width: 300px; transform: rotate(12deg); }
+
+.line-8 { top: 73%; left: 11%; width: 260px; transform: rotate(15deg); }
+.line-9 { top: 76%; left: 27%; width: 300px; transform: rotate(-10deg); }
+.line-10 { top: 70%; left: 46%; width: 300px; transform: rotate(12deg); }
+
+.line-11 { top: 34%; left: 7%; width: 250px; transform: rotate(-30deg); }
+.line-12 { top: 58%; left: 59%; width: 280px; transform: rotate(25deg); }
+.line-13 { top: 80%; left: 65%; width: 240px; transform: rotate(-18deg); }
+.line-14 { top: 40%; left: 73%; width: 230px; transform: rotate(36deg); }
+
+@keyframes floatOrb {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-45px) scale(1.12);
+  }
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 70px 70px;
+  }
+}
+
+@keyframes networkFloat {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-22px) scale(1.03);
+  }
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes lineFlow {
+  0% {
+    opacity: 0.15;
+    filter: brightness(0.8);
+  }
+  50% {
+    opacity: 0.75;
+    filter: brightness(1.4);
+  }
+  100% {
+    opacity: 0.15;
+    filter: brightness(0.8);
+  }
+}

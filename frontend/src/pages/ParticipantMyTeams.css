@@ -1,0 +1,288 @@
+.my-teams-page {
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  position: relative;
+  color: #e5faff;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.my-teams-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.22), transparent 32%),
+    linear-gradient(135deg, #020617, #07111f);
+}
+
+.my-teams-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: myTeamsGrid 18s linear infinite;
+}
+
+.my-teams-glow {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+}
+
+.glow-one {
+  top: 8%;
+  left: 8%;
+  background: #14b8a6;
+}
+
+.glow-two {
+  right: 8%;
+  bottom: 8%;
+  background: #2563eb;
+}
+
+.my-teams-header,
+.my-teams-grid-wrap,
+.empty-my-teams {
+  position: relative;
+  z-index: 2;
+}
+
+.my-teams-header {
+  max-width: 920px;
+  margin-bottom: 42px;
+}
+
+.my-teams-header span {
+  color: #5eead4;
+  font-weight: 950;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.my-teams-header h1 {
+  margin: 14px 0;
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.my-teams-header p {
+  color: #9fb8c7;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.my-teams-grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.my-team-card {
+  min-height: 520px;
+  padding: 30px;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 95px rgba(0, 0, 0, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.my-team-card::before,
+.submission-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(34, 211, 238, 0.18), transparent);
+  transform: translateX(-120%);
+  animation: myTeamScan 4.5s linear infinite;
+}
+
+.team-card-top,
+.my-team-card h2,
+.team-info-box,
+.team-section {
+  position: relative;
+  z-index: 2;
+}
+
+.team-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.team-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #020617;
+  font-size: 27px;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+}
+
+.team-card-top > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #facc15;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(113, 63, 18, 0.28);
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  font-weight: 950;
+}
+
+.my-team-card h2 {
+  font-size: 34px;
+  margin: 0 0 24px;
+}
+
+.team-info-box {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(45, 212, 191, 0.14);
+  margin-bottom: 26px;
+}
+
+.team-info-box svg {
+  color: #5eead4;
+  font-size: 24px;
+}
+
+.team-info-box span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.team-info-box strong {
+  color: #e5faff;
+}
+
+.team-section {
+  margin-top: 26px;
+}
+
+.team-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8fafc;
+  margin-bottom: 16px;
+}
+
+.team-section h3 svg {
+  color: #5eead4;
+}
+
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.member-pill {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.58);
+  border: 1px solid rgba(45, 212, 191, 0.14);
+}
+
+.member-pill span {
+  display: block;
+  color: #e5faff;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.member-pill strong {
+  color: #5eead4;
+  font-size: 13px;
+}
+
+.submission-box {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(2, 6, 23, 0.58);
+  border: 1px solid rgba(45, 212, 191, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.submission-box h4,
+.submission-box p {
+  position: relative;
+  z-index: 2;
+}
+
+.submission-box h4 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.submission-box p,
+.muted-text,
+.empty-my-teams p {
+  color: #9fb8c7;
+  line-height: 1.65;
+}
+
+.empty-my-teams {
+  margin-top: 30px;
+  padding: 50px;
+  border-radius: 34px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.empty-my-teams svg {
+  color: #5eead4;
+  font-size: 46px;
+  margin-bottom: 18px;
+}
+
+@keyframes myTeamsGrid {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+@keyframes myTeamScan {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@media (max-width: 950px) {
+  .my-teams-grid-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .my-teams-page {
+    padding: 120px 5% 60px;
+  }
+}

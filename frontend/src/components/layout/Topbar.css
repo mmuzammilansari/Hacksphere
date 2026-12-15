@@ -1,0 +1,128 @@
+.topbar {
+  height: 88px;
+  margin-left: 318px;
+  margin-right: 22px;
+  margin-top: 14px;
+  padding: 0 24px;
+  border-radius: 26px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 14px;
+  z-index: 45;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 27px;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-box {
+  width: 260px;
+  height: 46px;
+  padding: 0 15px;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.68);
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5eead4;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e5faff;
+}
+
+.search-box input::placeholder {
+  color: #64748b;
+}
+
+.icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  background: rgba(2, 6, 23, 0.7);
+  color: #5eead4;
+  display: grid;
+  place-items: center;
+  transition: 0.25s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+}
+
+.user-pill {
+  min-width: 190px;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #e5faff;
+}
+
+.user-pill svg {
+  font-size: 26px;
+  color: #34d399;
+}
+
+.user-pill strong {
+  display: block;
+  font-size: 14px;
+}
+
+.user-pill span {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    margin-left: 14px;
+    height: auto;
+    min-height: 86px;
+    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+}
